@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#220f1a">
+<title>Feliz cumpleaños, Eymiamor</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--bg:#220f1a;--cream:#fff2de;--muted:#e2bec6;--pink:#ffaebd}
+body{margin:0;min-height:100svh;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 20%,#552635,transparent 65%),var(--bg);color:var(--cream);font:1rem/1.6 system-ui,sans-serif;padding:1.25rem}
+main{width:min(100%,47rem);text-align:center;padding:clamp(1.35rem,5vw,4rem);border:1px solid #be788455;border-radius:8rem 8rem 1.75rem 1.75rem;background:#2d17219c;box-shadow:0 2rem 6rem #160a1277;position:relative}
+.ornament{color:var(--pink);font-size:1.65rem;letter-spacing:.55em;padding-left:.55em;margin:.2rem 0}
+h1,h2{font:normal clamp(2.65rem,9vw,5.35rem)/.98 Georgia,serif;letter-spacing:-.045em;margin:.4em 0 .35em;text-wrap:balance}
+em{color:var(--pink);font-weight:normal}
+p{margin:1rem auto 1.5rem;max-width:34ch;color:var(--muted);text-wrap:pretty}
+button{font:inherit;font-weight:650;color:#321623;background:var(--pink);border:1px solid transparent;border-radius:99rem;padding:.7rem 1.3rem;cursor:pointer;min-height:46px}
+button:hover{background:#ffd1d9}
+button:focus-visible{outline:3px solid #fff2de;outline-offset:5px}
+.secondary{background:transparent;color:var(--cream);border-color:#ca8b9a}
+.secondary:hover{background:#6a3145}
+[hidden]{display:none!important}
+.cake{height:13rem;width:17rem;max-width:100%;position:relative;margin:1.35rem auto 0;isolation:isolate}
+.plate,.layer,.candle,.flame{position:absolute;left:50%;transform:translateX(-50%)}
+.plate{width:96%;height:1.5rem;bottom:1.1rem;background:#b96f83;border-radius:50%;box-shadow:0 .45rem 1.5rem #160a12}
+.layer{width:82%;height:4.65rem;bottom:2rem;border-radius:35% 35% 24% 24% / 28% 28% 22% 22%;background:repeating-linear-gradient(0deg,#8b3a50 0 11px,#f59aa6 11px 18px,#bf5e75 18px 26px);box-shadow:inset -.8rem 0 1.5rem #59334666}
+.layer:before{content:"";position:absolute;top:0;left:0;width:100%;height:40%;border-radius:50%;background:#ffd0cc}
+.layer.upper{width:61%;height:3.6rem;bottom:5.5rem}
+.candle{width:.62rem;height:2.4rem;bottom:8.65rem;border-radius:.2rem;background:repeating-linear-gradient(135deg,#fff4d3 0 5px,#df6984 5px 9px)}
+.flame{bottom:11.2rem;width:1rem;height:1.5rem;border-radius:65% 40% 60% 50%;background:#ffe9a2;box-shadow:0 0 1.9rem .5rem #ffad6577;animation:flicker .85s ease-in-out infinite alternate}
+@keyframes flicker{to{transform:translateX(-50%) rotate(7deg) scale(.9,1.1)}}
+.extinguished .flame{visibility:hidden}
+.actions{display:flex;flex-wrap:wrap;justify-content:center;gap:.65rem}
+.letter{background:#fff0db;color:#452231;text-align:left;border-radius:.5rem;padding:clamp(1.15rem,4vw,2.1rem);margin:1.8rem auto;max-width:32rem;box-shadow:0 .6rem 2rem #160a1277}
+.letter p{color:inherit;max-width:none;margin:0 0 1rem}
+.letter p:last-child{margin:0}
+.signature{font-family:Georgia,serif;font-style:italic;font-size:1.2rem}
+.sound{display:flex;justify-content:center;margin:0 auto .9rem}
+.sound button{font-size:.875rem;min-height:44px;padding:.45rem 1rem}
+.album{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin:1.65rem auto 2rem}
+.album figure{margin:0;background:#fff0db;color:#452231;padding:.45rem .45rem .75rem;border-radius:.45rem;box-shadow:0 .6rem 1.5rem #160a1266}
+.album img{display:block;width:100%;aspect-ratio:3/4;object-fit:contain;background:#301b24;border-radius:.2rem}
+.album figcaption{padding:.5rem .2rem 0;font:italic 1rem/1.35 Georgia,serif}
+@media(max-width:33rem){.album{grid-template-columns:minmax(0,20rem);justify-content:center}.album figure{padding:.55rem .55rem .8rem}}
+.confetti{pointer-events:none;position:fixed;inset:0;overflow:hidden;z-index:2}
+.confetti i{position:absolute;top:-1rem;width:.5rem;height:.8rem;animation:fall var(--duration) var(--delay) ease-in forwards}
+@keyframes fall{to{transform:translate(var(--drift),105vh) rotate(580deg)}}
+@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important}.confetti{display:none}}
+</style>
+</head>
+<body>
+<main>
+<div class="sound"><button type="button" class="secondary" id="musica">Activar música</button></div>
+<audio id="cancion" src="solo-por-vos.mp3" loop preload="none"></audio>
+<section id="inicio" aria-labelledby="titulo">
+<div class="ornament" aria-hidden="true">✦ ♥ ✦</div>
+<h1 id="titulo" tabindex="-1">Feliz cumpleaños,<br><em>Eymiamor.</em></h1>
+<p>Hoy te toca pedir un deseo. Yo me encargo de la sorpresa.</p>
+<button type="button" id="abrir-sorpresa" data-go="deseo">Abrir tu sorpresa</button>
+</section>
+<section id="deseo" aria-labelledby="titulo-deseo" hidden>
+<h2 id="titulo-deseo" tabindex="-1">Pide un <em>deseo.</em></h2>
+<p id="mensaje" role="status">Cierra los ojos un ratito. Cuando estés lista, sopla la vela.</p>
+<div class="cake" id="pastel" aria-hidden="true"><div class="plate"></div><div class="layer"></div><div class="layer upper"></div><div class="candle"></div><div class="flame"></div></div>
+<div class="actions">
+<button type="button" id="soplar">Soplar la vela</button>
+<button type="button" data-go="carta" id="abrir-carta" hidden>Leer tu carta</button>
+</div>
+</section>
+<section id="carta" aria-labelledby="titulo-carta" hidden>
+<div class="ornament" aria-hidden="true">♥</div>
+<h2 id="titulo-carta" tabindex="-1">Para ti, <em>mi amor.</em></h2>
+<!-- Edita la dedicatoria y la firma aquí. -->
+<div class="letter">
+<p>Eymiamor,</p>
+<p>Desde que descubriste que tengo cosquillas, mis bromitas ya no son lo que eran. Antes las hacía con toda la confianza del mundo. Ahora me dices «¿seguro?» y ya estoy pidiendo perdón por adelantado.</p>
+<p>Por tu cumple te prometo besitos, pastel y portarme bien. Lo último te lo puedo garantizar hasta que terminemos el pastel. Después, si me ves sonriendo de la nada, tienes todo el derecho a sospechar.</p>
+<p>Me encanta que contigo hasta una tontería termine en risa. Ojalá hoy te rías tanto como yo cuando dices «solo una cosquillita» y me toca negociar mi libertad.</p>
+<p>Feliz cumpleaños, mi amor. Te quiero muchísimo.</p>
+<p class="signature">Con amor,<br>Leonel</p>
+<p><strong>P. D.</strong> Si tu deseo fue que deje de hacerte bromitas, acuérdate de que los deseos se piden en silencio. Yo no escuché nada.</p>
+</div>
+<button type="button" data-go="album">Ver nuestras fotos</button>
+</section>
+<section id="album" aria-labelledby="titulo-album" hidden>
+<div class="ornament" aria-hidden="true">♥</div>
+<h2 id="titulo-album" tabindex="-1">Tú y <em>yo.</em></h2>
+<div class="album">
+<figure><img src="beso.webp" alt="Eymi dándole un beso en la mejilla a Leonel" loading="lazy"><figcaption>Así sí me dejo sorprender.</figcaption></figure>
+<figure><img src="espejo.webp" alt="Eymi y Leonel reflejados en un espejo" loading="lazy"><figcaption>Si hay espejo, hay foto.</figcaption></figure>
+<figure><img src="selfie.webp" alt="Eymi y Leonel posando juntos para una selfie" loading="lazy"><figcaption>Mi cara de «yo no hice nada».</figcaption></figure>
+</div>
+<div class="actions">
+<button type="button" class="secondary" data-go="carta">Volver a la carta</button>
+<button type="button" class="secondary" data-go="inicio">Volver al inicio</button>
+</div>
+</section>
+</main>
+<div class="confetti" id="confeti" aria-hidden="true"></div>
+<script>
+const sections = document.querySelectorAll('main > section');
+const cake = document.querySelector('#pastel');
+const blow = document.querySelector('#soplar');
+const letter = document.querySelector('#abrir-carta');
+const message = document.querySelector('#mensaje');
+const confetti = document.querySelector('#confeti');
+let cleanup;
+
+const music = document.querySelector('#cancion');
+const musicButton = document.querySelector('#musica');
+let musicChosen = false;
+
+function playMusic() {
+  music.volume = 0.4;
+  music.play().catch(() => {
+    if (music.paused) musicButton.textContent = 'Activar música';
+  });
+}
+
+music.addEventListener('playing', () => {
+  musicButton.textContent = 'Pausar música';
+});
+
+music.addEventListener('pause', () => {
+  musicButton.textContent = 'Activar música';
+});
+
+musicButton.addEventListener('click', () => {
+  musicChosen = true;
+  if (music.paused) playMusic();
+  else music.pause();
+});
+
+document.querySelector('#abrir-sorpresa').addEventListener('click', () => {
+  if (!musicChosen) {
+    musicChosen = true;
+    playMusic();
+  }
+});
+
+function showSection(id) {
+  if (id === 'inicio') {
+    cake.classList.remove('extinguished');
+    blow.hidden = false;
+    letter.hidden = true;
+    message.textContent = 'Cierra los ojos un ratito. Cuando estés lista, sopla la vela.';
+    clearTimeout(cleanup);
+    confetti.replaceChildren();
+  }
+  sections.forEach(section => { section.hidden = section.id !== id; });
+  document.querySelector('#' + id + ' :is(h1,h2)').focus();
+}
+
+document.querySelectorAll('[data-go]').forEach(button => {
+  button.addEventListener('click', () => showSection(button.dataset.go));
+});
+
+blow.addEventListener('click', () => {
+  cake.classList.add('extinguished');
+  message.textContent = '¡Que se cumpla tu deseo, mi amor!';
+  blow.hidden = true;
+  letter.hidden = false;
+  letter.focus();
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const colors = ['#ffaebd', '#ffe091', '#fdf0dc', '#e98da6'];
+  for (let index = 0; index < 46; index += 1) {
+    const piece = document.createElement('i');
+    piece.style.left = Math.random() * 100 + '%';
+    piece.style.background = colors[index % colors.length];
+    piece.style.setProperty('--duration', 1.8 + Math.random() * 1.5 + 's');
+    piece.style.setProperty('--delay', Math.random() * .45 + 's');
+    piece.style.setProperty('--drift', Math.random() * 180 - 90 + 'px');
+    confetti.append(piece);
+  }
+  cleanup = setTimeout(() => confetti.replaceChildren(), 4000);
+});
+</script>
+</body>
+</html>
